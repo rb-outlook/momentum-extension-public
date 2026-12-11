@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="no-photo">
+  <div id="bg" class="bg" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="top-left">
+      <button id="linksBtn" class="pill" aria-label="Links"></button>
+      <div id="linksPanel" class="panel hidden"></div>
+    </div>
+    <div id="worldClocks" class="world"></div>
+    <div class="top-right">
+      <div id="weather" class="weather"></div>
+      <button id="settingsBtn" class="icon-btn" aria-label="Settings" title="Settings"></button>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div id="clock" class="clock"></div>
+    <div id="greeting" class="greeting"></div>
+    <section id="focus" class="focus"></section>
+  </main>
+
+  <section class="cards">
+    <section id="connect" class="card connect hidden"></section>
+    <article class="card work needs-auth">
+      <h2>Up next</h2>
+      <div id="calendar"></div>
+    </article>
+    <article class="card work needs-auth">
+      <h2><button id="tasksOpen" class="h2-btn" title="All tasks (T)">Top tasks</button><span id="taskCounts" class="counts"></span></h2>
+      <div id="tasks"></div>
+    </article>
+    <article class="card work">
+      <h2>Focus timer</h2>
+      <div id="timer"></div>
+    </article>
+  </section>
+
+  <footer class="bottom">
+    <div id="credit" class="credit"></div>
+    <blockquote id="quote" class="quote"></blockquote>
+    <div class="bottom-right">
+      <button id="offHoursBtn" class="pill small hidden"></button>
+      <span id="acct" class="acct"></span>
+    </div>
+  </footer>
+
+  <div id="drawerScrim" class="drawer-scrim"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="All tasks">
+    <header class="drawer-head">
+      <div><h2>Tasks</h2><div id="drawerCounts" class="counts"></div></div>
+      <button id="drawerSync" class="icon-btn" title="Sync with To Do"></button>
+      <button id="drawerClose" class="icon-btn" title="Close (Esc)"></button>
+    </header>
+    <form id="drawerAdd" class="drawer-add">
+      <input id="drawerAddInput" placeholder="Add a task  (#tag !high)" autocomplete="off" maxlength="255">
+      <input id="drawerAddDue" type="date" aria-label="Due date" title="Due date (optional)">
+      <button class="btn small" type="submit">Add</button>
+    </form>
+    <div id="drawerFilters" class="filters"></div>
+    <div id="drawerList" class="drawer-list"></div>
+    <footer class="drawer-foot"><a id="drawerMore" href="https://to-do.office.com/tasks/">Open Microsoft To Do</a><span><kbd>T</kbd> toggle · <kbd>Esc</kbd> close</span></footer>
+  </aside>
+
+  <dialog id="settings" class="settings">
+    <form method="dialog">
+      <header><h2>Settings</h2></header>
+      <div id="settingsBody" class="settings-body"></div>
+      <footer>
+        <button id="settingsCancel" class="btn ghost">Cancel</button>
+        <button id="settingsSave" class="btn">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
